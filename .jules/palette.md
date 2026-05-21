@@ -1,0 +1,3 @@
+## 2024-06-25 - Make Custom Toggles Keyboard/Screen Reader Accessible
+**Learning:** The application heavily relies on custom `div`-based interactive elements (like `.toggle-container`) which lack native accessibility. This requires manual implementation of `role`, `tabIndex`, `aria-*` attributes, and `onKeyDown` handlers to support screen readers and keyboard navigation.
+**Action:** When adding or updating custom interactive components, always ensure they have appropriate ARIA roles, states (like `aria-checked`), focusability (`tabIndex={0}`), and keyboard event handlers (for `Enter` and `Space` keys).
