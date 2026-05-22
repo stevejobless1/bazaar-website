@@ -95,6 +95,8 @@ const FusionTree: React.FC<FusionTreeProps> = ({ targetId, quantity, fusionData,
         {hasChildren ? (
           <button 
             onClick={() => setIsExpanded(!isExpanded)} 
+            aria-expanded={isExpanded}
+            aria-label={isExpanded ? `Collapse recipes for ${shard.name}` : `Expand recipes for ${shard.name}`}
             style={{ 
               background: 'none', 
               border: 'none', 
