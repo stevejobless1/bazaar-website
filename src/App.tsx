@@ -508,7 +508,8 @@ function App() {
   const [error, setError] = useState<string | null>(null);
   
   const [isAuthed, setIsAuthed] = useState<boolean>(() => {
-    return localStorage.getItem('bt_auth') === 'true' || document.cookie.includes('bt_auth=true');
+    // Security: Validate auth cookie with precise regex to prevent bypass via substring spoofing
+    return localStorage.getItem('bt_auth') === 'true' || /(^|;\s*)bt_auth=true(;\s*|$)/.test(document.cookie);
   });
   const [loginError, setLoginError] = useState<string | undefined>();
 
