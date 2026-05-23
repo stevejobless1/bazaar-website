@@ -4,3 +4,6 @@
 ## 2024-05-24 - Optimize Jacob's contest grouping to avoid high-frequency date formatting
 **Learning:** `Intl` API date formatting inside a high-frequency `useMemo` dependency (like one ticking every second for countdowns) is very slow in JavaScript and causes main-thread blocking.
 **Action:** Move expensive grouping/formatting operations to run only on actual data updates (e.g., API fetches) and apply dynamic runtime filtering during rendering to filter out old state.
+## 2024-05-24 - Memoizing large derived data arrays on render
+**Learning:** Performing `O(N)` map and `O(N log N)` sort operations directly in the render path of a component for derived states (e.g., product lists filtered by tabs) causes significant frame drops on re-renders.
+**Action:** Always wrap expensive list derivations (maps/sorts/filters of >100 elements) in a `useMemo` dependency array to cache them between renders.
