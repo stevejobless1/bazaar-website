@@ -29,6 +29,22 @@ const cropToId: Record<string, string> = {
 
 const CONTEST_DURATION = 20 * 60 * 1000; // 20 minutes
 
+// BOLT OPTIMIZATION: Memoize Intl.DateTimeFormat to prevent recreation on every render.
+// The Intl API is extremely slow to instantiate. Since Jacobs re-renders every second (via 'now' state tick),
+// creating a new formatter for every contest card on every second leads to significant main thread blocking.
+// Declared outside the component to guarantee a single instance is shared across all renders.
+const dateFormatter = new Intl.DateTimeFormat(undefined, {
+  weekday: 'long',
+  month: 'short',
+  day: 'numeric'
+});
+
+const timeFormatter = new Intl.DateTimeFormat(undefined, {
+  hour: 'numeric',
+  minute: '2-digit',
+  second: '2-digit'
+});
+
 const Jacobs: React.FC = () => {
   const [contests, setContests] = useState<JacobsContest[]>([]);
   const [loading, setLoading] = useState(true);
@@ -78,26 +94,21 @@ const Jacobs: React.FC = () => {
   const groupedContests = useMemo(() => {
     const groups: Record<string, JacobsContest[]> = {};
     contests.forEach(contest => {
-      const date = new Date(contest.timestamp).toLocaleDateString(undefined, {
-        weekday: 'long',
-        month: 'short',
-        day: 'numeric'
-      });
+      const date = dateFormatter.format(contest.timestamp);
       if (!groups[date]) groups[date] = [];
       groups[date].push(contest);
     });
     return groups;
   }, [contests]);
 
+
+
   if (loading && contests.length === 0) {
     return <div className="loader-container"><div className="loader"></div></div>;
   }
 
   const formatTime = (timestamp: number) => {
-    return new Date(timestamp).toLocaleTimeString(undefined, {
-      hour: 'numeric',
-      minute: '2-digit'
-    });
+    return timeFormatter.format(timestamp);
   };
 
   const getTimeUntil = (timestamp: number) => {
@@ -136,7 +147,7 @@ const Jacobs: React.FC = () => {
         <div className="header-footer">
           {lastUpdated && (
             <div className="last-updated">
-              <Clock size={14} /> Last synced: {lastUpdated.toLocaleTimeString()}
+              <Clock size={14} /> Last synced: {timeFormatter.format(lastUpdated)}
             </div>
           )}
           <div className="refresh-indicator">
