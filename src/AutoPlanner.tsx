@@ -66,7 +66,20 @@ export default function AutoPlanner({ requests, setRequests, onGenerate, isSolvi
             </div>
           </div>
 
-          <div className="toggle-container" onClick={() => setMaxMode(!maxMode)}>
+          <div
+            className="toggle-container"
+            onClick={() => setMaxMode(!maxMode)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setMaxMode(!maxMode);
+              }
+            }}
+            role="switch"
+            aria-checked={maxMode}
+            tabIndex={0}
+            aria-label="Toggle MAX Quantity mode"
+          >
             <div className={`toggle-switch ${maxMode ? 'active' : ''}`}>
               <div className="toggle-knob"></div>
             </div>
@@ -108,7 +121,20 @@ export default function AutoPlanner({ requests, setRequests, onGenerate, isSolvi
 
         <div className="card">
           <h3>GRID CONTROLS</h3>
-          <div className="toggle-container" onClick={() => setBlockMode(!blockMode)}>
+          <div
+            className="toggle-container"
+            onClick={() => setBlockMode(!blockMode)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setBlockMode(!blockMode);
+              }
+            }}
+            role="switch"
+            aria-checked={blockMode}
+            tabIndex={0}
+            aria-label="Toggle Block Slots mode"
+          >
             <div className={`toggle-switch ${blockMode ? 'active' : ''}`}>
               <div className="toggle-knob"></div>
             </div>
