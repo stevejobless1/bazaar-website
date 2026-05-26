@@ -4,3 +4,6 @@
 ## 2024-05-24 - Optimize Jacob's contest grouping to avoid high-frequency date formatting
 **Learning:** `Intl` API date formatting inside a high-frequency `useMemo` dependency (like one ticking every second for countdowns) is very slow in JavaScript and causes main-thread blocking.
 **Action:** Move expensive grouping/formatting operations to run only on actual data updates (e.g., API fetches) and apply dynamic runtime filtering during rendering to filter out old state.
+## 2024-05-24 - Memoize derived product lists before early returns
+**Learning:** Derived lists created from mapping and sorting large datasets inside render methods (like `enrichedProducts` in `src/App.tsx`) cause expensive O(N log N) re-calculations on every render. However, placing `useMemo` hooks *after* conditional early returns (e.g., `if (loading)`) violates React's Rules of Hooks.
+**Action:** When memoizing derived states to prevent redundant calculations, ensure the `useMemo` destructured hooks are placed unconditionally at the top of the component, before any early `return` statements, to satisfy React's constraints while optimizing list rendering.
