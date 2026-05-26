@@ -325,7 +325,14 @@ const Status = () => {
                   </div>
                 </div>
                 <div className="service-actions">
-                  <RefreshCw size={14} className="action-icon" onClick={() => checkService(i)} />
+                  <button
+                    onClick={() => checkService(i)}
+                    className="btn-toggle"
+                    aria-label={`Refresh ${svc.name} status`}
+                    title={`Refresh ${svc.name} status`}
+                  >
+                    <RefreshCw size={14} className="action-icon" />
+                  </button>
                 </div>
               </div>
               
