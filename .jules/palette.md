@@ -1,0 +1,3 @@
+## 2024-05-28 - Custom Interactive Element Accessibility
+**Learning:** This application frequently uses custom `div`-based interactive elements (like `.toggle-container`) which look like switches but lack native semantics. Without explicit ARIA attributes and keyboard handlers, these controls are completely invisible to screen readers and inaccessible to keyboard users.
+**Action:** When working with custom UI components styled to look like interactive elements (toggles, custom buttons), always verify they have appropriate `role`, `tabIndex`, `aria-*` state attributes, and `onKeyDown` handlers for Space/Enter activation to ensure they are fully usable.
