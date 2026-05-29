@@ -1,7 +1,9 @@
 import React, { useState, useRef, useMemo, useEffect, useCallback } from 'react';
 import { HistoryPoint } from './types';
 
-const formatCommas = (n: number) => n.toLocaleString(undefined, { maximumFractionDigits: 1 });
+// ⚡ Bolt: Cache Intl.NumberFormat to avoid extremely slow `.toLocaleString()` overhead
+const numberFormatterCommas = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
+const formatCommas = (n: number) => numberFormatterCommas.format(n);
 
 const formatTime = (ts: number) => {
   const date = new Date(ts);
