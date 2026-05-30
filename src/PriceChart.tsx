@@ -1,7 +1,14 @@
 import React, { useState, useRef, useMemo, useEffect, useCallback } from 'react';
 import { HistoryPoint } from './types';
 
-const formatCommas = (n: number) => n.toLocaleString(undefined, { maximumFractionDigits: 1 });
+// OPTIMIZATION: Caching Intl formatters to prevent slow repeated instantiations during renders.
+const commaFormatter = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
+const formatCommas = (n: number) => commaFormatter.format(n);
+const hoverTimeFormatter = new Intl.DateTimeFormat([], { dateStyle: 'medium', timeStyle: 'medium' });
+
+const timeFormatterToday = new Intl.DateTimeFormat([], { hour: '2-digit', minute: '2-digit' });
+const timeFormatterWeek = new Intl.DateTimeFormat([], { weekday: 'short', hour: '2-digit', minute: '2-digit' });
+const timeFormatterDefault = new Intl.DateTimeFormat([], { month: 'short', day: 'numeric', year: 'numeric' });
 
 const formatTime = (ts: number) => {
   const date = new Date(ts);
@@ -9,11 +16,11 @@ const formatTime = (ts: number) => {
   const diffDays = (now.getTime() - date.getTime()) / (1000 * 3600 * 24);
   
   if (diffDays < 1) {
-    return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    return timeFormatterToday.format(date);
   } else if (diffDays < 7) {
-    return date.toLocaleString([], { weekday: 'short', hour: '2-digit', minute: '2-digit' });
+    return timeFormatterWeek.format(date);
   } else {
-    return date.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
+    return timeFormatterDefault.format(date);
   }
 };
 
@@ -652,7 +659,7 @@ export default function PriceChart({ data, mayors = [], volumeData = [] }: Price
                 }}
               >
                 <div style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', borderBottom: '1px solid var(--border-color)', paddingBottom: '6px' }}>
-                  {new Date(hover.point.timestamp).toLocaleString([], { dateStyle: 'medium', timeStyle: 'medium' })}
+                  {hoverTimeFormatter.format(new Date(hover.point.timestamp))}
                 </div>
                 
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
