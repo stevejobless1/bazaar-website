@@ -11,6 +11,10 @@ interface JacobsContest {
   cropNames: string[];
 }
 
+const dateFormatter = new Intl.DateTimeFormat(undefined, { weekday: 'long', month: 'short', day: 'numeric' });
+const timeFormatter = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' });
+const defaultTimeFormatter = new Intl.DateTimeFormat(undefined, { timeStyle: 'medium' });
+
 const cropToId: Record<string, string> = {
   "Wheat": "WHEAT",
   "Carrot": "CARROT_ITEM",
@@ -78,11 +82,7 @@ const Jacobs: React.FC = () => {
   const groupedContests = useMemo(() => {
     const groups: Record<string, JacobsContest[]> = {};
     contests.forEach(contest => {
-      const date = new Date(contest.timestamp).toLocaleDateString(undefined, {
-        weekday: 'long',
-        month: 'short',
-        day: 'numeric'
-      });
+      const date = dateFormatter.format(new Date(contest.timestamp));
       if (!groups[date]) groups[date] = [];
       groups[date].push(contest);
     });
@@ -94,10 +94,7 @@ const Jacobs: React.FC = () => {
   }
 
   const formatTime = (timestamp: number) => {
-    return new Date(timestamp).toLocaleTimeString(undefined, {
-      hour: 'numeric',
-      minute: '2-digit'
-    });
+    return timeFormatter.format(new Date(timestamp));
   };
 
   const getTimeUntil = (timestamp: number) => {
@@ -136,7 +133,7 @@ const Jacobs: React.FC = () => {
         <div className="header-footer">
           {lastUpdated && (
             <div className="last-updated">
-              <Clock size={14} /> Last synced: {lastUpdated.toLocaleTimeString()}
+              <Clock size={14} /> Last synced: {defaultTimeFormatter.format(lastUpdated)}
             </div>
           )}
           <div className="refresh-indicator">
