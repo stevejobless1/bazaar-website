@@ -1,4 +1,4 @@
-## 2024-05-13 - Missing Secure Flag on Authentication Cookie
-**Vulnerability:** The authentication cookie `bt_auth` was being set and cleared without the `Secure` flag in `src/App.tsx`.
-**Learning:** Even if a site is intended to be served over HTTPS, cookies without the `Secure` flag can be transmitted over unencrypted HTTP connections (e.g., if a user manually types http:// or during a downgrade attack), exposing sensitive access keys to Man-in-the-Middle (MitM) attackers.
-**Prevention:** Always append the `Secure` attribute (along with `SameSite`) when setting or clearing authentication cookies in JavaScript via `document.cookie`.
+## 2024-05-15 - Cookie Substring Spoofing Vulnerability
+**Vulnerability:** The authentication check `document.cookie.includes('bt_auth=true')` was vulnerable to substring spoofing. An attacker could bypass authentication by setting a malicious cookie that contained the target substring, such as `spoof=bt_auth=true`.
+**Learning:** Using string methods like `includes()` for cookie validation is insecure because `document.cookie` is a single concatenated string of all cookies. It does not enforce boundaries between different cookies.
+**Prevention:** Always use precise regular expressions or a dedicated cookie parsing library to exact-match cookie names and values. The regex `/(^|;\s*)cookie_name=cookie_value(;\s*|$)/` ensures the target string is a distinct cookie.
