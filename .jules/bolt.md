@@ -4,3 +4,7 @@
 ## 2024-05-24 - Optimize Jacob's contest grouping to avoid high-frequency date formatting
 **Learning:** `Intl` API date formatting inside a high-frequency `useMemo` dependency (like one ticking every second for countdowns) is very slow in JavaScript and causes main-thread blocking.
 **Action:** Move expensive grouping/formatting operations to run only on actual data updates (e.g., API fetches) and apply dynamic runtime filtering during rendering to filter out old state.
+
+## 2024-05-18 - Costly Intl Instances in High-Frequency Renders
+**Learning:** Calling `toLocaleString()`, `toLocaleTimeString()`, or `toLocaleDateString()` inside React render loops implicitly creates temporary `Intl.NumberFormat` or `Intl.DateTimeFormat` instances. Creating these instances is expensive and synchronously blocks the main thread, especially in recursive components like `FusionTree`, high-frequency tick handlers, or chart tools.
+**Action:** Always instantiate `Intl` formatters globally (e.g. `const defaultFormatter = new Intl.NumberFormat()`) and call `.format(value)` to prevent main-thread blocking during chart tooltips or large list rendering.
