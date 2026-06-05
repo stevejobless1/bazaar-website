@@ -6,7 +6,11 @@ import ItemIcon from './ItemIcon';
 import FusionTree from './FusionTree';
 import { RefreshCw } from 'lucide-react';
 
-const formatCompact = (n: number) => n.toLocaleString(undefined, { maximumFractionDigits: 0 });
+// ⚡ Bolt: Cache Intl.NumberFormat instances to prevent repetitive, expensive instantiation during high-frequency renders.
+const compactFormatter = new Intl.NumberFormat(undefined, { maximumFractionDigits: 0 });
+const defaultFormatter = new Intl.NumberFormat();
+
+const formatCompact = (n: number) => compactFormatter.format(n);
 
 interface FlipsProps {
   products: ProductState[];
@@ -510,7 +514,7 @@ const Flips: React.FC<FlipsProps> = ({ products, loading, error }) => {
                       <span className="loader-tiny"></span>
                     ) : (
                       <span style={{ color: (bulkMaxFusions[flip.targetId] || 0) > 0 ? '#3fb950' : 'var(--accent-color)' }}>
-                        {bulkMaxFusions[flip.targetId]?.toLocaleString() || 0}
+                        {bulkMaxFusions[flip.targetId] ? defaultFormatter.format(bulkMaxFusions[flip.targetId]) : 0}
                       </span>
                     )}
                   </td>
@@ -627,7 +631,7 @@ const Flips: React.FC<FlipsProps> = ({ products, loading, error }) => {
                       <span style={{ color: 'var(--accent-color)' }}>{maxFusionsInfo.error}</span>
                     ) : (
                       <span style={{ fontSize: '1.1rem' }}>
-                        You can complete <b style={{ color: '#3fb950' }}>{maxFusionsInfo.maxFusions.toLocaleString()}</b> fusions before profitability drops below 0 based on current live order depth.
+                        You can complete <b style={{ color: '#3fb950' }}>{defaultFormatter.format(maxFusionsInfo.maxFusions)}</b> fusions before profitability drops below 0 based on current live order depth.
                       </span>
                     )}
                   </div>
