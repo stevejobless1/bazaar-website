@@ -1,0 +1,3 @@
+## 2024-06-25 - Icon-Input Group Screen Reader Accessibility
+**Learning:** Custom icon-input group structures (e.g., `.input-group`, `.search-container`) that group decorative icons with input fields but omit explicit `<label>` elements pose accessibility issues. Screen readers will read out the decorative icons if they are not hidden, and they won't know the purpose of the input if there is no label.
+**Action:** When working with custom icon-input groups without explicit `<label>` elements, always apply `aria-label` directly to the `<input>` and `aria-hidden="true"` to any decorative icons for screen reader accessibility. Ensure any error states are correctly linked with `id`, `role="alert"`, `aria-invalid`, and `aria-describedby`.
