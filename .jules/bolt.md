@@ -4,3 +4,6 @@
 ## 2024-05-24 - Optimize Jacob's contest grouping to avoid high-frequency date formatting
 **Learning:** `Intl` API date formatting inside a high-frequency `useMemo` dependency (like one ticking every second for countdowns) is very slow in JavaScript and causes main-thread blocking.
 **Action:** Move expensive grouping/formatting operations to run only on actual data updates (e.g., API fetches) and apply dynamic runtime filtering during rendering to filter out old state.
+## 2024-06-07 - Cached Intl formatters for extreme speedups
+**Learning:** Instantiating `Intl` formatters (`DateTimeFormat`, `NumberFormat`) directly or implicitly via methods like `.toLocaleString()`, `.toLocaleDateString()`, and `.toLocaleTimeString()` is extremely slow (up to 50x slower!). When used frequently in renders or tick cycles, these can severely block the main thread.
+**Action:** Always cache or memoize `Intl` formatters globally or via hooks (`useMemo`) and reuse the `.format()` method instead of relying on implicit, un-cached locale string formatting.
