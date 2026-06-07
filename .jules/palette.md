@@ -1,0 +1,3 @@
+## 2024-06-07 - Enhance Custom Icon-Input Accessibility
+**Learning:** Custom icon-input groups missing explicit `<label>` tags must use `aria-label` on the input element to ensure screen reader comprehension. Additionally, decorative icons grouped within these structures should use `aria-hidden="true"` to prevent redundant or confusing screen reader announcements. Error messages within custom structures must use `id`, `role="alert"`, and be associated via `aria-describedby` and `aria-invalid` on the target input.
+**Action:** When working with or creating custom input groups in React (e.g., `.input-group` or `.search-container`), proactively hide decorative icons and ensure direct `aria` labeling and error associations on the actual input elements.
