@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { ChevronDown, ChevronRight, ShoppingCart, Hammer } from 'lucide-react';
 import ItemIcon from './ItemIcon';
 
+const numberFormatter = new Intl.NumberFormat(undefined, { maximumFractionDigits: 0 });
+
 interface FusionTreeProps {
   targetId: string;
   quantity: number;
@@ -13,7 +15,7 @@ interface FusionTreeProps {
 const formatCompact = (n: number) => {
   if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
   if (n >= 1000) return (n / 1000).toFixed(1) + 'k';
-  return n.toLocaleString(undefined, { maximumFractionDigits: 0 });
+  return numberFormatter.format(n);
 };
 
 const FusionTree: React.FC<FusionTreeProps> = ({ targetId, quantity, fusionData, effectivePrices, isRoot = false }) => {
