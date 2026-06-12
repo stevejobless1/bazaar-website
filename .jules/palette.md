@@ -1,0 +1,3 @@
+## 2024-06-12 - Missing ARIA Labels in Custom Icon-Input Groups
+**Learning:** Custom input groups (e.g., `.input-group`, `.search-container`) that pair inputs with decorative icons consistently lack explicit `aria-label` attributes for screen readers, and error messages lack proper `aria-invalid` and `aria-describedby` associations on the respective inputs.
+**Action:** When working with or creating custom icon-input components, ensure the decorative icons use `aria-hidden="true"`, apply `aria-label` directly to the `<input>`, and associate any error text via `role="alert"` and `aria-describedby`.
