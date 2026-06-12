@@ -13,8 +13,12 @@ import Jacobs from './Jacobs';
 import ItemIcon from './ItemIcon';
 
 // --- Utilities ---
-const formatCommas = (n: number) => n.toLocaleString(undefined, { maximumFractionDigits: 1 });
-const formatCompact = (n: number) => n.toLocaleString(undefined, { maximumFractionDigits: 0 });
+// Optimization: Cache Intl.NumberFormat instances to prevent expensive instantiation during renders
+const numberFormatCommas = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
+const numberFormatCompact = new Intl.NumberFormat(undefined, { maximumFractionDigits: 0 });
+
+const formatCommas = (n: number) => numberFormatCommas.format(n);
+const formatCompact = (n: number) => numberFormatCompact.format(n);
 
 // --- Components ---
 
