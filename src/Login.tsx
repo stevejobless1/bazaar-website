@@ -19,7 +19,7 @@ const Login: React.FC<LoginProps> = ({ onLogin, error }) => {
       <div className="login-card glass-panel">
         <div className="login-header">
           <div className="login-icon-box">
-            <Activity size={32} color="var(--accent-color)" className="pulse" />
+            <Activity size={32} color="var(--accent-color)" className="pulse" aria-hidden="true" />
           </div>
           <h1>Bazaar<span>Tracker</span></h1>
           <p>Secure Fusion Dashboard Access</p>
@@ -27,26 +27,29 @@ const Login: React.FC<LoginProps> = ({ onLogin, error }) => {
 
         <form onSubmit={handleSubmit} className="login-form">
           <div className="input-group">
-            <Lock className="input-icon" size={18} />
+            <Lock className="input-icon" size={18} aria-hidden="true" />
             <input
               type="password"
               placeholder="Enter Access Key..."
+              aria-label="Access Key"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               autoFocus
+              aria-invalid={!!error}
+              aria-describedby={error ? "login-error" : undefined}
             />
           </div>
 
           {error && (
-            <div className="login-error">
-              <Shield size={14} />
+            <div className="login-error" id="login-error" role="alert">
+              <Shield size={14} aria-hidden="true" />
               <span>{error}</span>
             </div>
           )}
 
           <button type="submit" className="login-button">
             Unlock Dashboard
-            <ArrowRight size={18} />
+            <ArrowRight size={18} aria-hidden="true" />
           </button>
         </form>
 
