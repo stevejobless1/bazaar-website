@@ -27,9 +27,13 @@ const Login: React.FC<LoginProps> = ({ onLogin, error }) => {
 
         <form onSubmit={handleSubmit} className="login-form">
           <div className="input-group">
-            <Lock className="input-icon" size={18} />
+            <Lock className="input-icon" size={18} aria-hidden="true" />
             <input
+              id="password"
               type="password"
+              aria-label="Access Key"
+              aria-invalid={!!error}
+              aria-describedby={error ? "login-error" : undefined}
               placeholder="Enter Access Key..."
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -38,15 +42,15 @@ const Login: React.FC<LoginProps> = ({ onLogin, error }) => {
           </div>
 
           {error && (
-            <div className="login-error">
-              <Shield size={14} />
+            <div className="login-error" id="login-error" role="alert">
+              <Shield size={14} aria-hidden="true" />
               <span>{error}</span>
             </div>
           )}
 
           <button type="submit" className="login-button">
             Unlock Dashboard
-            <ArrowRight size={18} />
+            <ArrowRight size={18} aria-hidden="true" />
           </button>
         </form>
 
