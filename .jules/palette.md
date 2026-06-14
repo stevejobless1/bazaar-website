@@ -1,0 +1,3 @@
+## 2024-06-14 - Icon-Input Group Accessibility
+**Learning:** The application extensively uses custom icon-input group structures (e.g., `.input-group`, `.search-container`) that group decorative icons with input fields without explicit `<label>` elements.
+**Action:** Always apply `aria-label` directly to the `<input>` and `aria-hidden="true"` to the decorative icons for screen reader accessibility. When updating form elements with error states, ensure proper associations by assigning an ID to the error container, setting `role="alert"`, and linking it to the relevant `<input>` using `aria-invalid` and `aria-describedby`.
