@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Activity, Database, HardDrive,
@@ -83,7 +83,8 @@ const formatBytes = (bytes: number) => {
   return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
 };
 
-const formatNumber = (n: number) => n.toLocaleString(undefined, { maximumFractionDigits: 0 });
+const numberFormat = new Intl.NumberFormat(undefined, { maximumFractionDigits: 0 });
+const formatNumber = (n: number) => numberFormat.format(n);
 const formatCompact = (n: number) => {
   if (n >= 1e9) return (n / 1e9).toFixed(2) + 'B';
   if (n >= 1e6) return (n / 1e6).toFixed(2) + 'M';
@@ -133,7 +134,8 @@ const PulsingDot = ({ status }: { status: 'online' | 'degraded' | 'offline' | 'c
 const UptimeBar = ({ history }: { history: UptimePoint[] }) => {
   // Use full history or at least the available history
   const displayHistory = history.length > 0 ? history : [{ date: '', uptimePct: 100, status: 'operational' as const }];
-  const firstDate = displayHistory[0]?.date ? new Date(displayHistory[0].date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : 'Start';
+  const dateFormatter = useMemo(() => new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' }), []);
+  const firstDate = displayHistory[0]?.date ? dateFormatter.format(new Date(displayHistory[0].date)) : 'Start';
 
   return (
     <div className="uptime-history-container">
