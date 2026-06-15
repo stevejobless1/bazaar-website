@@ -1,19 +1,24 @@
 import React, { useState, useRef, useMemo, useEffect, useCallback } from 'react';
 import { HistoryPoint } from './types';
 
-const formatCommas = (n: number) => n.toLocaleString(undefined, { maximumFractionDigits: 1 });
+const commasFormatter = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
+const formatCommas = (n: number) => commasFormatter.format(n);
+
+const timeFormatterToday = new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit' });
+const timeFormatterWeek = new Intl.DateTimeFormat(undefined, { weekday: 'short', hour: '2-digit', minute: '2-digit' });
+const timeFormatterOlder = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+const tooltipDateFormatter = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'medium' });
 
 const formatTime = (ts: number) => {
-  const date = new Date(ts);
-  const now = new Date();
-  const diffDays = (now.getTime() - date.getTime()) / (1000 * 3600 * 24);
+  const now = Date.now();
+  const diffDays = (now - ts) / (1000 * 3600 * 24);
   
   if (diffDays < 1) {
-    return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    return timeFormatterToday.format(ts);
   } else if (diffDays < 7) {
-    return date.toLocaleString([], { weekday: 'short', hour: '2-digit', minute: '2-digit' });
+    return timeFormatterWeek.format(ts);
   } else {
-    return date.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
+    return timeFormatterOlder.format(ts);
   }
 };
 
@@ -652,7 +657,7 @@ export default function PriceChart({ data, mayors = [], volumeData = [] }: Price
                 }}
               >
                 <div style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', borderBottom: '1px solid var(--border-color)', paddingBottom: '6px' }}>
-                  {new Date(hover.point.timestamp).toLocaleString([], { dateStyle: 'medium', timeStyle: 'medium' })}
+                  {tooltipDateFormatter.format(hover.point.timestamp)}
                 </div>
                 
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
