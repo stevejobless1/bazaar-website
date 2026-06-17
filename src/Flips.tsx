@@ -6,7 +6,10 @@ import ItemIcon from './ItemIcon';
 import FusionTree from './FusionTree';
 import { RefreshCw } from 'lucide-react';
 
-const formatCompact = (n: number) => n.toLocaleString(undefined, { maximumFractionDigits: 0 });
+// ⚡ Bolt Performance Optimization:
+// Cache Intl.NumberFormat instance to prevent expensive instantiation during renders.
+const compactFormatter = new Intl.NumberFormat(undefined, { maximumFractionDigits: 0 });
+const formatCompact = (n: number) => compactFormatter.format(n);
 
 interface FlipsProps {
   products: ProductState[];
