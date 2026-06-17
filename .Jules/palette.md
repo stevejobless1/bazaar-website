@@ -1,0 +1,3 @@
+## 2024-05-24 - Login Form Accessibility Improvement
+**Learning:** Decorative icons placed inside custom form inputs or buttons (like `.input-group`) need explicit `aria-hidden="true"` to prevent screen readers from announcing them redundantly. Furthermore, when dynamically displaying error messages, the error container must have an `id` and `role="alert"`, and the input must link to it using `aria-invalid` and `aria-describedby` for proper association.
+**Action:** Always verify custom input groups and form elements to ensure proper ARIA linkages, especially when dealing with dynamic error states and inline icons.
