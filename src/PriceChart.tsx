@@ -1,7 +1,13 @@
 import React, { useState, useRef, useMemo, useEffect, useCallback } from 'react';
 import { HistoryPoint } from './types';
 
-const formatCommas = (n: number) => n.toLocaleString(undefined, { maximumFractionDigits: 1 });
+const numberFormatter = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
+const timeFormatterHourMin = new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit' });
+const timeFormatterDayHourMin = new Intl.DateTimeFormat(undefined, { weekday: 'short', hour: '2-digit', minute: '2-digit' });
+const timeFormatterDate = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+const timeFormatterMedium = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'medium' });
+
+const formatCommas = (n: number) => numberFormatter.format(n);
 
 const formatTime = (ts: number) => {
   const date = new Date(ts);
@@ -9,11 +15,11 @@ const formatTime = (ts: number) => {
   const diffDays = (now.getTime() - date.getTime()) / (1000 * 3600 * 24);
   
   if (diffDays < 1) {
-    return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    return timeFormatterHourMin.format(date);
   } else if (diffDays < 7) {
-    return date.toLocaleString([], { weekday: 'short', hour: '2-digit', minute: '2-digit' });
+    return timeFormatterDayHourMin.format(date);
   } else {
-    return date.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
+    return timeFormatterDate.format(date);
   }
 };
 
@@ -652,7 +658,7 @@ export default function PriceChart({ data, mayors = [], volumeData = [] }: Price
                 }}
               >
                 <div style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', borderBottom: '1px solid var(--border-color)', paddingBottom: '6px' }}>
-                  {new Date(hover.point.timestamp).toLocaleString([], { dateStyle: 'medium', timeStyle: 'medium' })}
+                  {timeFormatterMedium.format(new Date(hover.point.timestamp))}
                 </div>
                 
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
