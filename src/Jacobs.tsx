@@ -76,13 +76,15 @@ const Jacobs: React.FC = () => {
   // Group ALL contests by day ONCE when API fetch happens (contests state changes),
   // instead of every second when `now` ticks, since Intl date formatting is very slow.
   const groupedContests = useMemo(() => {
+    // Cache Intl formatter to optimize grouping
+    const dateFormatter = new Intl.DateTimeFormat(undefined, {
+      weekday: 'long',
+      month: 'short',
+      day: 'numeric'
+    });
     const groups: Record<string, JacobsContest[]> = {};
     contests.forEach(contest => {
-      const date = new Date(contest.timestamp).toLocaleDateString(undefined, {
-        weekday: 'long',
-        month: 'short',
-        day: 'numeric'
-      });
+      const date = dateFormatter.format(new Date(contest.timestamp));
       if (!groups[date]) groups[date] = [];
       groups[date].push(contest);
     });
@@ -93,11 +95,14 @@ const Jacobs: React.FC = () => {
     return <div className="loader-container"><div className="loader"></div></div>;
   }
 
+  // Cache Intl formatter to optimize high-frequency rendering
+  const timeFormatter = useMemo(() => new Intl.DateTimeFormat(undefined, {
+    hour: 'numeric',
+    minute: '2-digit'
+  }), []);
+
   const formatTime = (timestamp: number) => {
-    return new Date(timestamp).toLocaleTimeString(undefined, {
-      hour: 'numeric',
-      minute: '2-digit'
-    });
+    return timeFormatter.format(new Date(timestamp));
   };
 
   const getTimeUntil = (timestamp: number) => {
@@ -136,7 +141,7 @@ const Jacobs: React.FC = () => {
         <div className="header-footer">
           {lastUpdated && (
             <div className="last-updated">
-              <Clock size={14} /> Last synced: {lastUpdated.toLocaleTimeString()}
+              <Clock size={14} /> Last synced: {timeFormatter.format(lastUpdated)}
             </div>
           )}
           <div className="refresh-indicator">
