@@ -1,0 +1,3 @@
+## 2024-06-20 - Add accessibility attributes to custom div toggles in AutoPlanner
+**Learning:** Custom `div`-based switch elements in React need `role="switch"`, dynamic `aria-checked` attributes, `tabIndex={0}`, and `onKeyDown` event handlers (catching 'Enter' and ' ') to be accessible to screen readers and keyboard navigation. Using `e.preventDefault()` for the Space key is critical to prevent unintended scrolling.
+**Action:** Always verify keyboard and screen reader accessibility for custom interactive elements. Add `onKeyDown` handlers with `e.preventDefault()` for Space, along with semantic ARIA roles.
