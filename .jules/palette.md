@@ -1,0 +1,3 @@
+## 2024-06-21 - Added Keyboard Support and Aria Roles for Custom Toggles
+**Learning:** The application frequently uses custom `div`-based interactive elements (like `.toggle-container`) that require manual addition of `role`, `tabIndex`, `aria-*` attributes, and `onKeyDown` handlers to ensure keyboard and screen reader accessibility. Additionally, custom elements must handle Space key `e.preventDefault()` to prevent unintended page scrolling.
+**Action:** When implementing or fixing custom interactive components, always ensure they are fully operable with standard keyboard controls (Enter/Space) and visually indicate focus states.

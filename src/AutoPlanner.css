@@ -147,6 +147,12 @@
   margin-bottom: 1rem;
 }
 
+.toggle-container:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
 .toggle-switch {
   position: relative;
   width: 44px;
