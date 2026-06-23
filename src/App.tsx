@@ -130,8 +130,9 @@ const Navbar = ({ products, onLogout }: { products: ProductState[], onLogout: ()
       <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '1rem' }}>
         <div className="search-container" ref={searchRef}>
           <form onSubmit={handleSearch}>
-            <Search className="search-icon" size={18} />
+            <Search className="search-icon" size={18} aria-hidden="true" />
             <input 
+              aria-label="Search items"
               type="text" 
               className="search-input" 
               placeholder="Search items..."
@@ -184,7 +185,7 @@ const Navbar = ({ products, onLogout }: { products: ProductState[], onLogout: ()
             cursor: 'pointer'
           }}
         >
-          <LogOut size={18} />
+          <LogOut size={18} aria-hidden="true" />
         </button>
       </div>
     </nav>
