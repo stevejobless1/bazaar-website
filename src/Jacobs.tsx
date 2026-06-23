@@ -135,12 +135,12 @@ const Jacobs: React.FC = () => {
         <p className="header-subtitle">Maximize your farming medals with real-time contest tracking.</p>
         <div className="header-footer">
           {lastUpdated && (
-            <div className="last-updated">
-              <Clock size={14} /> Last synced: {lastUpdated.toLocaleTimeString()}
+            <div className="last-updated" aria-live="polite">
+              <Clock size={14} aria-hidden="true" /> Last synced: <time dateTime={lastUpdated.toISOString()}>{lastUpdated.toLocaleTimeString()}</time>
             </div>
           )}
-          <div className="refresh-indicator">
-            <div className="dot"></div>
+          <div className="refresh-indicator" aria-label="Data polls every 5 minutes">
+            <div className="dot" aria-hidden="true"></div>
             Polls every 5m
           </div>
         </div>
@@ -165,7 +165,14 @@ const Jacobs: React.FC = () => {
             </div>
           </div>
           
-          <div className="progress-bar-container">
+          <div
+            className="progress-bar-container"
+            role="progressbar"
+            aria-valuenow={Math.round(getProgress(activeContest.timestamp))}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label="Contest progress"
+          >
             <div className="progress-bar" style={{ width: `${getProgress(activeContest.timestamp)}%` }}></div>
           </div>
 
