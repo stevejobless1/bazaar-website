@@ -66,7 +66,16 @@ export default function GridManager({ grid, onCellClick }: GridManagerProps) {
                   key={`${x}-${y}`} 
                   className={className}
                   onClick={() => onCellClick(x, y)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      onCellClick(x, y);
+                    }
+                  }}
                   title={cell.name || (cell.type === 'blocked' ? 'Blocked' : 'Empty')}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={cell.name ? `${cell.name} (${cell.type})` : cell.type === 'blocked' ? 'Blocked cell' : 'Empty cell'}
                 >
                   {cell.type === 'blocked' && <ItemIcon productId="BARRIER" />}
                   {cell.name && <ItemIcon productId={getProductId(cell.name)} title={cell.name} style={{ width: '24px', height: '24px', filter: cell.type === 'ingredient' ? 'grayscale(0.3)' : 'none' }} />}
