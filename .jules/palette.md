@@ -1,0 +1,3 @@
+## 2024-06-27 - Screen Reader Accessibility in Custom Icon-Input Groups
+**Learning:** The application extensively uses custom icon-input group structures (e.g., `.input-group`) where decorative icons are grouped with input fields without explicit `<label>` elements. Screen readers attempt to read these icons if they are not explicitly hidden.
+**Action:** When updating form elements with custom icon layouts, ensure proper error associations by assigning an ID to the error container, setting `role="alert"`, and linking it to the relevant `<input>` using `aria-invalid` and `aria-describedby`. Additionally, always hide decorative icons from screen readers using `aria-hidden="true"` and apply `aria-label` directly to the `<input>`.
