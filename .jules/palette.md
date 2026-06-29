@@ -1,0 +1,3 @@
+## 2024-10-25 - Improve Login Form Accessibility
+**Learning:** Decorative icons placed inside input groups and error containers (like `Lock` and `Shield` in custom UI components) are read aloud by screen readers if not explicitly hidden, creating noise. Furthermore, conditional error messages must be linked to their inputs using `aria-describedby` and `aria-invalid` to provide context when the input is focused.
+**Action:** When updating form elements, ensure proper error associations by assigning an ID to the error container, setting `role="alert"`, and linking it to the relevant `<input>` using `aria-invalid` and `aria-describedby`. Additionally, hide decorative icons from screen readers using `aria-hidden="true"`.
