@@ -1,0 +1,3 @@
+## 2024-05-24 - Accessibility for Icon-Input Groups
+**Learning:** Custom icon-input groups (e.g., `<div className="input-group">`) frequently lack explicit `<label>` tags. Decorative icons inside these groups remain visible to screen readers, and the inputs themselves lack accessible names and error state associations.
+**Action:** When updating form elements or search containers, apply `aria-hidden="true"` to decorative icons, assign an `aria-label` directly to the `<input>`, and ensure proper error associations by setting `aria-invalid` and `aria-describedby` linking to an error container with `role="alert"`.
