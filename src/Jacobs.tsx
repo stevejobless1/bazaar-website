@@ -93,11 +93,14 @@ const Jacobs: React.FC = () => {
     return <div className="loader-container"><div className="loader"></div></div>;
   }
 
+  // ⚡ Bolt: Cache Intl.DateTimeFormat to prevent main-thread blocking during frequent render ticks
+  const timeFormatter = useMemo(() => new Intl.DateTimeFormat(undefined, {
+    hour: 'numeric',
+    minute: '2-digit'
+  }), []);
+
   const formatTime = (timestamp: number) => {
-    return new Date(timestamp).toLocaleTimeString(undefined, {
-      hour: 'numeric',
-      minute: '2-digit'
-    });
+    return timeFormatter.format(new Date(timestamp));
   };
 
   const getTimeUntil = (timestamp: number) => {
