@@ -10,10 +10,12 @@ interface FusionTreeProps {
   isRoot?: boolean;
 }
 
+// ⚡ Bolt Optimization: Globally caching Intl formatters to prevent slow repeated instantiations
+const formatter0 = new Intl.NumberFormat(undefined, { maximumFractionDigits: 0 });
 const formatCompact = (n: number) => {
   if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
   if (n >= 1000) return (n / 1000).toFixed(1) + 'k';
-  return n.toLocaleString(undefined, { maximumFractionDigits: 0 });
+  return formatter0.format(n);
 };
 
 const FusionTree: React.FC<FusionTreeProps> = ({ targetId, quantity, fusionData, effectivePrices, isRoot = false }) => {
