@@ -13,8 +13,13 @@ import Jacobs from './Jacobs';
 import ItemIcon from './ItemIcon';
 
 // --- Utilities ---
-const formatCommas = (n: number) => n.toLocaleString(undefined, { maximumFractionDigits: 1 });
-const formatCompact = (n: number) => n.toLocaleString(undefined, { maximumFractionDigits: 0 });
+// Optimization: Cache Intl.NumberFormat instances globally to avoid expensive repeated instantiations
+// during list rendering, which can block the main thread and slow down table rendering.
+const commaFormatter = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
+const formatCommas = (n: number) => commaFormatter.format(n);
+
+const compactFormatter = new Intl.NumberFormat(undefined, { maximumFractionDigits: 0 });
+const formatCompact = (n: number) => compactFormatter.format(n);
 
 // --- Components ---
 
@@ -129,7 +134,7 @@ const Navbar = ({ products, onLogout }: { products: ProductState[], onLogout: ()
       
       <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '1rem' }}>
         <div className="search-container" ref={searchRef}>
-          <form onSubmit={handleSearch}>
+          <form onSubmit={handleSearch} role="search">
             <Search className="search-icon" size={18} aria-hidden="true" />
             <input 
               type="text" 
@@ -144,6 +149,7 @@ const Navbar = ({ products, onLogout }: { products: ProductState[], onLogout: ()
               }}
               onFocus={() => setShowDropdown(true)}
               onKeyDown={handleKeyDown}
+              aria-label="Search items"
             />
           </form>
 
@@ -509,7 +515,7 @@ function App() {
   const [error, setError] = useState<string | null>(null);
   
   const [isAuthed, setIsAuthed] = useState<boolean>(() => {
-    return localStorage.getItem('bt_auth') === 'true' || document.cookie.includes('bt_auth=true');
+    return localStorage.getItem('bt_auth') === 'true' || /(^|;\s*)bt_auth=true(;\s*|$)/.test(document.cookie);
   });
   const [loginError, setLoginError] = useState<string | undefined>();
 

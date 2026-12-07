@@ -37,11 +37,14 @@ const Login: React.FC<LoginProps> = ({ onLogin, error }) => {
               aria-invalid={!!error}
               aria-describedby={error ? "login-error-msg" : undefined}
               autoFocus
+              aria-label="Access Key"
+              aria-invalid={!!error}
+              aria-describedby={error ? "login-error-msg" : undefined}
             />
           </div>
 
           {error && (
-            <div id="login-error-msg" className="login-error" role="alert">
+            <div className="login-error" id="login-error-msg" role="alert">
               <Shield size={14} aria-hidden="true" />
               <span>{error}</span>
             </div>
