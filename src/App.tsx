@@ -129,8 +129,8 @@ const Navbar = ({ products, onLogout }: { products: ProductState[], onLogout: ()
       
       <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '1rem' }}>
         <div className="search-container" ref={searchRef}>
-          <form onSubmit={handleSearch}>
-            <Search className="search-icon" size={18} />
+          <form onSubmit={handleSearch} role="search">
+            <Search className="search-icon" size={18} aria-hidden="true" />
             <input 
               type="text" 
               className="search-input" 
@@ -143,6 +143,7 @@ const Navbar = ({ products, onLogout }: { products: ProductState[], onLogout: ()
               }}
               onFocus={() => setShowDropdown(true)}
               onKeyDown={handleKeyDown}
+              aria-label="Search items"
             />
           </form>
 
