@@ -140,6 +140,7 @@ const Navbar = ({ products, onLogout }: { products: ProductState[], onLogout: ()
               type="text" 
               className="search-input" 
               placeholder="Search items..."
+              aria-label="Search items"
               value={searchTerm}
               onChange={e => {
                 setSearchTerm(e.target.value);

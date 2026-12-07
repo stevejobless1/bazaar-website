@@ -33,6 +33,9 @@ const Login: React.FC<LoginProps> = ({ onLogin, error }) => {
               placeholder="Enter Access Key..."
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              aria-label="Access Key"
+              aria-invalid={!!error}
+              aria-describedby={error ? "login-error-msg" : undefined}
               autoFocus
               aria-label="Access Key"
               aria-invalid={!!error}
