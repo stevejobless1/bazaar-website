@@ -1,0 +1,3 @@
+## 2024-11-28 - Add keyboard accessibility to AutoPlanner toggles
+**Learning:** Custom `div`-based switch elements (`.toggle-container`) in the app lacked keyboard navigation (`tabIndex`) and standard ARIA properties (`role="switch"`, `aria-checked`), rendering them inaccessible to keyboard users and screen readers.
+**Action:** When implementing interactive elements as `div`s instead of native form controls, always ensure `role`, `tabIndex`, and `onKeyDown` (handling both Enter and Space) are applied. Remember to call `e.preventDefault()` for the Space key to prevent unintended page scrolling.
